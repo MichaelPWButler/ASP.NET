@@ -1,0 +1,27 @@
+﻿@using F1Dashboard.Models
+@inject IDataService DataService
+
+<div class="card card-square">
+    <h3 style="padding: 5px 0;">Fastest Lap Last Race</h3>
+
+    @if (_Lap is null)
+    {
+        <p>Loading...</p>
+    }
+    else
+    {
+        <div class="driver-headshot">
+            <img src="DriverImages/@(_Lap.FamilyName).webp" title="@(_Lap.GivenName) @(_Lap.FamilyName)" />
+        </div>
+        <h3 style="padding: 5px 0;">@_Lap.LapTime</h3>
+    }
+</div>
+
+@code {
+    private FastestLapModel? _Lap;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _Lap = await DataService.GetLastRaceFastestLapAsync();
+    }
+}
