@@ -1,0 +1,38 @@
+﻿@using F1Dashboard.Models
+@inject IDataService DataService
+
+
+<div class="card card-rectangle podium-card">
+    <h3>Last Race Podium</h3>
+
+    @if (podium is null)
+    {
+        <p>Loading...</p>
+    }
+    else
+    {
+        <div class="podium">
+            @foreach (PodiumDriver driver in DisplayOrder)
+            {
+                <div class="step">
+                    <div class="driver-headshot podium-headshot">
+                        <img src="DriverImages/@(driver.FamilyName).webp" title="@(driver.GivenName) @(driver.FamilyName)" />
+                    </div>
+                    <div class="block p@(driver.Position)">@driver.Position</div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private List<PodiumDriver>? podium;
+
+    protected override async Task OnInitializedAsync()
+    {
+        podium = await DataService.GetLastRacePodiumAsync();
+    }
+
+    // P2 left, P1 middle, P3 right
+    private IEnumerable<PodiumDriver> DisplayOrder => podium!.OrderBy(driver => driver.Position switch { 2 => 0, 1 => 1, 3 => 2, _ => 3 });
+}
