@@ -31,7 +31,8 @@ namespace F1Dashboard.Services
 
             return doc.RootElement
                 .GetProperty("MRData").GetProperty("RaceTable")
-                .GetProperty("Races")[0];
+                .GetProperty("Races")[0]
+                .Clone();
         }
 
         private string JsonFileName
