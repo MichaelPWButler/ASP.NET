@@ -211,7 +211,7 @@ namespace F1Dashboard.Services
 
         public async Task<List<PodiumDriver>> GetLastRacePodiumAsync()
         {
-            var json = await _Client.GetStringAsync($"https://api.jolpi.ca/ergast/f1/2026/last/results/?limit=3");
+            var json = await _Client.GetStringAsync($"https://api.jolpi.ca/ergast/f1/2026/last/results/");
             using var doc = JsonDocument.Parse(json);
 
             var results = doc.RootElement
@@ -233,6 +233,29 @@ namespace F1Dashboard.Services
             }
 
             return podium;
+        }
+
+        public async Task<FastestLapModel> GetLastRaceFastestLapAsync()
+        {
+            var json = await _Client.GetStringAsync($"https://api.jolpi.ca/ergast/f1/2026/last/results/");
+            using var doc = JsonDocument.Parse(json);
+
+            var results = doc.RootElement
+                .GetProperty("MRData").GetProperty("RaceTable")
+                .GetProperty("Races")[0].GetProperty("Results");
+
+            var fastest = results.EnumerateArray()
+                .First(result => result.TryGetProperty("FastestLap", out var fastestLap)
+                         && fastestLap.GetProperty("rank").GetString() == "1");
+
+            var driver = fastest.GetProperty("Driver");
+
+            return new FastestLapModel
+            {
+                GivenName = driver.GetProperty("givenName").GetString()?.ToLower() ?? "",
+                FamilyName = driver.GetProperty("familyName").GetString()?.ToLower() ?? "",
+                LapTime = fastest.GetProperty("FastestLap").GetProperty("Time").GetProperty("time").GetString() ?? ""
+            };
         }
     }
 }

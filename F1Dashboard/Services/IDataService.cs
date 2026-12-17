@@ -17,5 +17,7 @@ namespace F1Dashboard.Services
         Task<double> GetLastRaceFastestPitStop();
 
         Task<List<PodiumDriver>> GetLastRacePodiumAsync();
+
+        Task<FastestLapModel> GetLastRaceFastestLapAsync();
     }
 }
