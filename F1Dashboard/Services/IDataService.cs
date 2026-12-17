@@ -15,5 +15,7 @@ namespace F1Dashboard.Services
         Task<TopDriverLast5Races> GetMostPointsInLastFiveRaces();
 
         Task<double> GetLastRaceFastestPitStop();
+
+        Task<List<PodiumDriver>> GetLastRacePodiumAsync();
     }
 }

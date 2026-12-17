@@ -1,4 +1,5 @@
 ﻿using F1Dashboard.Models;
+using System.Buffers.Text;
 using System.Text.Json;
 using static System.Net.WebRequestMethods;
 using File = System.IO.File;
@@ -10,7 +11,8 @@ namespace F1Dashboard.Services
         private readonly HttpClient _Client;
         private IEnumerable<RaceModel>? _Races;
         private IWebHostEnvironment WebHostEnvironment { get; }
-        private RaceModel _NextRace;
+
+        private int? _LastRound;
 
         public DataService(HttpClient client, IWebHostEnvironment webHostEnvironment) 
         { 
@@ -25,6 +27,8 @@ namespace F1Dashboard.Services
 
         public RaceModel GetNextRace()
         {
+            RaceModel _NextRace;
+
             StreamReader _Reader = File.OpenText(JsonFileName);
             
             _Races = JsonSerializer.Deserialize<RaceModel[]>(_Reader.ReadToEnd(),
@@ -110,11 +114,26 @@ namespace F1Dashboard.Services
             };
         }
 
+        private async Task<int> GetLastRoundAsync()
+        {
+            if (_LastRound is not null)
+                return _LastRound.Value;
+
+            var json = await _Client.GetStringAsync($"https://api.jolpi.ca/ergast/f1/2026/last/results/");
+            using var doc = JsonDocument.Parse(json);
+
+            _LastRound = int.Parse(doc.RootElement
+                .GetProperty("MRData").GetProperty("RaceTable")
+                .GetProperty("Races")[0].GetProperty("round").GetString()!);
+
+            return _LastRound.Value;
+        }
+
         private async Task<List<JsonDocument>> GetLastFiveRaceResultsAsync()
         {
             var races = new List<JsonDocument>();
 
-            int currentRound = _NextRace.Round - 1;
+            int currentRound = await GetLastRoundAsync() - 1;
 
             for (int i = 0; i < 5; i++)
             {
@@ -188,6 +207,32 @@ namespace F1Dashboard.Services
                 .GetDouble();
 
             return fastestPitStop;
+        }
+
+        public async Task<List<PodiumDriver>> GetLastRacePodiumAsync()
+        {
+            var json = await _Client.GetStringAsync($"https://api.jolpi.ca/ergast/f1/2026/last/results/?limit=3");
+            using var doc = JsonDocument.Parse(json);
+
+            var results = doc.RootElement
+                .GetProperty("MRData").GetProperty("RaceTable")
+                .GetProperty("Races")[0].GetProperty("Results");
+
+            var podium = new List<PodiumDriver>();
+
+            foreach (var result in results.EnumerateArray())
+            {
+                var driver = result.GetProperty("Driver");
+
+                podium.Add(new PodiumDriver
+                {
+                    Position = int.Parse(result.GetProperty("position").GetString()!),
+                    GivenName = driver.GetProperty("givenName").GetString() ?? "",
+                    FamilyName = driver.GetProperty("familyName").GetString() ?? ""
+                });
+            }
+
+            return podium;
         }
     }
 }
