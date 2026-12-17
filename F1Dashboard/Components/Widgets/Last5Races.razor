@@ -1,7 +1,7 @@
 ﻿@using F1Dashboard.Models
 @inject IDataService DataService
 
-@if (_Driver != null)
+@if (_Driver != null && _Driver.Points > 0)
 {
     <div class="card card-rectangle driver-card">
 
@@ -15,6 +15,16 @@
             <h3>@_Driver.Points</h3>
         </div>
 
+    </div>
+}
+
+else
+{
+    <div class="card card-rectangle driver-card">
+        <div class="driver-info">
+            <h1>Most Points in Last 5 Races</h1>
+            <h3>Loading...</h3>
+        </div>
     </div>
 }
 
