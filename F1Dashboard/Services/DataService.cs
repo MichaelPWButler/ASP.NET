@@ -11,13 +11,27 @@ namespace F1Dashboard.Services
         private readonly HttpClient _Client;
         private IEnumerable<RaceModel>? _Races;
         private IWebHostEnvironment WebHostEnvironment { get; }
-
         private int? _LastRound;
+        private static Task<JsonElement>? _LastRaceTask;
 
         public DataService(HttpClient client, IWebHostEnvironment webHostEnvironment) 
         { 
             _Client = client;
             WebHostEnvironment = webHostEnvironment;
+        }
+
+
+        private Task<JsonElement> GetLastRaceAsync() =>
+            _LastRaceTask ??= LoadLastRaceAsync();
+
+        private async Task<JsonElement> LoadLastRaceAsync()
+        {
+            var json = await _Client.GetStringAsync($"https://api.jolpi.ca/ergast/f1/2026/last/results/");
+            using var doc = JsonDocument.Parse(json);
+
+            return doc.RootElement
+                .GetProperty("MRData").GetProperty("RaceTable")
+                .GetProperty("Races")[0];
         }
 
         private string JsonFileName
@@ -116,17 +130,8 @@ namespace F1Dashboard.Services
 
         private async Task<int> GetLastRoundAsync()
         {
-            if (_LastRound is not null)
-                return _LastRound.Value;
-
-            var json = await _Client.GetStringAsync($"https://api.jolpi.ca/ergast/f1/2026/last/results/");
-            using var doc = JsonDocument.Parse(json);
-
-            _LastRound = int.Parse(doc.RootElement
-                .GetProperty("MRData").GetProperty("RaceTable")
-                .GetProperty("Races")[0].GetProperty("round").GetString()!);
-
-            return _LastRound.Value;
+            var race = await GetLastRaceAsync();
+            return int.Parse(race.GetProperty("round").GetString()!);
         }
 
         private async Task<List<JsonDocument>> GetLastFiveRaceResultsAsync()
@@ -211,24 +216,18 @@ namespace F1Dashboard.Services
 
         public async Task<List<PodiumDriver>> GetLastRacePodiumAsync()
         {
-            var json = await _Client.GetStringAsync($"https://api.jolpi.ca/ergast/f1/2026/last/results/");
-            using var doc = JsonDocument.Parse(json);
-
-            var results = doc.RootElement
-                .GetProperty("MRData").GetProperty("RaceTable")
-                .GetProperty("Races")[0].GetProperty("Results");
-
+            var race = await GetLastRaceAsync();
             var podium = new List<PodiumDriver>();
 
-            foreach (var result in results.EnumerateArray())
+            foreach (var result in race.GetProperty("Results").EnumerateArray().Take(3))
             {
                 var driver = result.GetProperty("Driver");
 
                 podium.Add(new PodiumDriver
                 {
                     Position = int.Parse(result.GetProperty("position").GetString()!),
-                    GivenName = driver.GetProperty("givenName").GetString() ?? "",
-                    FamilyName = driver.GetProperty("familyName").GetString() ?? ""
+                    GivenName = driver.GetProperty("givenName").GetString()?.ToLower() ?? "",
+                    FamilyName = driver.GetProperty("familyName").GetString()?.ToLower() ?? ""
                 });
             }
 
@@ -237,16 +236,11 @@ namespace F1Dashboard.Services
 
         public async Task<FastestLapModel> GetLastRaceFastestLapAsync()
         {
-            var json = await _Client.GetStringAsync($"https://api.jolpi.ca/ergast/f1/2026/last/results/");
-            using var doc = JsonDocument.Parse(json);
+            var race = await GetLastRaceAsync();
 
-            var results = doc.RootElement
-                .GetProperty("MRData").GetProperty("RaceTable")
-                .GetProperty("Races")[0].GetProperty("Results");
-
-            var fastest = results.EnumerateArray()
-                .First(result => result.TryGetProperty("FastestLap", out var fastestLap)
-                         && fastestLap.GetProperty("rank").GetString() == "1");
+            var fastest = race.GetProperty("Results").EnumerateArray()
+                .First(r => r.TryGetProperty("FastestLap", out var fl)
+                 && fl.GetProperty("rank").GetString() == "1");
 
             var driver = fastest.GetProperty("Driver");
 
