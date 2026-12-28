@@ -1,6 +1,6 @@
 ﻿namespace TicTacToe.Game
 {
-    public class Player
+    public class Player : IPlayer
     {
         public Player(Mark mark)
         {
