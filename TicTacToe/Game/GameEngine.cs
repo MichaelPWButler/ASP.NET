@@ -15,16 +15,33 @@
 
         public void MakeMove(int number)
         {
-            if (NextMark == Mark.Crosses)
+            if (GetMark(number) != Mark.None) return;
+
+            if (NextMark == Player1.Mark)
             {
                 Player1.AddSquare(number);
-                NextMark = Mark.Naughts;
+                NextMark = Player2.Mark;
             }
             else
             {
                 Player2.AddSquare(number);
-                NextMark = Mark.Crosses;
+                NextMark = Player1.Mark;
             }
+        }
+
+        public Mark GetMark(int number)
+        {
+            if (Player1.Squares.Contains(number))
+            {
+                return Player1.Mark;
+            }
+
+            if (Player2.Squares.Contains(number))
+            {
+                return Player2.Mark;
+            }
+            
+            return Mark.None;
         }
     }
 }

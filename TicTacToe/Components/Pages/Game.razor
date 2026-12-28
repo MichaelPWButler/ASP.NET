@@ -7,7 +7,7 @@
     {
         @for (int col = 0; col < 3; col++)
         {
-            <Square Number="@(1 + row * 3 + col)" Mark="Mark.None" />
+            <Square Number="@(1 + row * 3 + col)" Mark="GameEngine.GetMark(1 + row * 3 + col)" OnClick="HandleClick" />
         }
     }
 </div>
@@ -24,4 +24,6 @@
             new Player(Mark.Crosses)
         );
     }
+
+    private void HandleClick(int number) => GameEngine.MakeMove(number);
 }
