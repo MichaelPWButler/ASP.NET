@@ -1,4 +1,6 @@
-﻿namespace TicTacToe.Game
+﻿using Microsoft.AspNetCore.Hosting.Server;
+
+namespace TicTacToe.Game
 {
     public class GameEngine
     {
@@ -13,9 +15,26 @@
         public Player Player2 { get; private set; }
         public Mark NextMark { get; private set; }
 
+        private static readonly int[][] WinningLines =
+        [
+            [1, 2, 3], [4, 5, 6], [7, 8, 9],   // rows
+            [1, 4, 7], [2, 5, 8], [3, 6, 9],   // columns
+            [1, 5, 9], [3, 5, 7]               // diagonals
+        ];
+
+        public Player? Winner =>
+            HasWon(Player1) ? Player1 :
+            HasWon(Player2) ? Player2 : 
+            null;
+
+        public bool IsDraw =>
+            Winner is null && Player1.Squares.Count + Player2.Squares.Count == 9;
+
+        public bool IsGameFinished => Winner is not null || IsDraw;
+
         public void MakeMove(int number)
         {
-            if (GetMark(number) != Mark.None)
+            if (IsGameFinished || GetMark(number) != Mark.None)
             {
                 return;
             }
@@ -46,5 +65,8 @@
             
             return Mark.None;
         }
+
+        private static bool HasWon(Player player) =>
+            WinningLines.Any(line => line.All(player.Squares.Contains));
     }
 }
