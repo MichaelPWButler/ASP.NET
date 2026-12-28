@@ -1,5 +1,13 @@
-﻿<h3>Square</h3>
+﻿@using TicTacToe.Game
+
+<div class="square">
+    @if (Mark != Mark.None)
+    {
+        <span>@Mark</span>
+    }
+</div>
 
 @code {
-
+    [Parameter] public int Number { get; set; }
+    [Parameter] public Mark Mark { get; set; }
 }
