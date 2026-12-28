@@ -15,7 +15,10 @@
 
         public void MakeMove(int number)
         {
-            if (GetMark(number) != Mark.None) return;
+            if (GetMark(number) != Mark.None)
+            {
+                return;
+            }
 
             if (NextMark == Player1.Mark)
             {
