@@ -12,6 +12,19 @@
     }
 </div>
 
+@if (GameEngine.Winner != null)
+{
+<div class="winner">
+    Winner: @(GameEngine.Winner.Mark == Mark.Crosses ? "X" : "O")
+</div>
+}
+else if (GameEngine.IsDraw)
+{
+<div class="draw">
+    Draw!
+</div>
+}
+
 
 @code{
     private GameEngine? GameEngine;
