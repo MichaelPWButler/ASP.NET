@@ -15,7 +15,7 @@ Programming should always be fun.
   </li>
   <li>
     <span>🏎️</span>
-    <a href="https://github.com/MichaelPWButler/ASP.NET/tree/main/F1Dashboard">Tic Tac Toe Game</a>
+    <a href="https://github.com/MichaelPWButler/ASP.NET/tree/main/F1Dashboard">F1 Dashboard</a>
   </li>
   <li>
     <span>🕹️</span>
