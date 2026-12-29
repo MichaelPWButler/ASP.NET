@@ -2,14 +2,16 @@
 @using TicTacToe.Components.Game_Components
 @using TicTacToe.Game
 
-<div class="board">
-    @for (int row = 0; row < 3; row++)
-    {
-        @for (int col = 0; col < 3; col++)
+<div class="game">
+    <div class="board">
+        @for (int row = 0; row < 3; row++)
         {
-            <Square Number="@(1 + row * 3 + col)" Mark="GameEngine.GetMark(1 + row * 3 + col)" OnClick="HandleClick" />
+            @for (int col = 0; col < 3; col++)
+            {
+                <Square Number="@(1 + row * 3 + col)" Mark="GameEngine.GetMark(1 + row * 3 + col)" OnClick="HandleClick" />
+            }
         }
-    }
+    </div>
 </div>
 
 @if (GameEngine.IsGameFinished)
