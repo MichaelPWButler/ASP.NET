@@ -8,8 +8,33 @@
 }
 
 .modal-box {
-    background: white;
+    background: #FAF7F2;
+    color: #2B2D42;
     padding: 2rem;
     border-radius: 8px;
     text-align: center;
+    width: 400px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
+
+    .modal-box h1 {
+        font-size: 2rem;
+        margin: 0 0 1.5rem;
+    }
+
+    .modal-box button {
+        background: #17808A;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 0.6rem 1.2rem;
+        font-family: inherit;
+        font-size: 1rem;
+        cursor: pointer;
+        width: 100%;
+    }
