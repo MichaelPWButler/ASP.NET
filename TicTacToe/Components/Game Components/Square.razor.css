@@ -1,5 +1,10 @@
 ﻿.square {
-    width: 100px;
-    height: 100px;
+    aspect-ratio: 1;
     border: 1px solid black;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15vmin;
+    line-height: 1;
 }
