@@ -8,6 +8,8 @@
     line-height: 1;
     border-right: 1px solid black;
     border-bottom: 1px solid black;
+    font-family: "Fredoka", sans-serif;
+    font-weight: 600;
 }
 
 .square:nth-child(3n) {
