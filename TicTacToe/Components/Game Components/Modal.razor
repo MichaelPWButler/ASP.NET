@@ -1,0 +1,11 @@
+﻿<div class="modal-overlay">
+    <div class="modal-box">
+        <p>@Text</p>
+        <button @onclick="OnClose">Play again</button>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Text { get; set; } = "";
+    [Parameter] public EventCallback OnClose { get; set; }
+}

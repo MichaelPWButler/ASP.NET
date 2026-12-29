@@ -12,31 +12,21 @@
     }
 </div>
 
-@if (GameEngine.Winner != null)
+@if (GameEngine.IsGameFinished)
 {
-<div class="winner">
-    Winner: @(GameEngine.Winner.Mark == Mark.Crosses ? "X" : "O")
-</div>
-}
-else if (GameEngine.IsDraw)
-{
-<div class="draw">
-    Draw!
-</div>
+    <Modal Text="@ModalText" OnClose="StartGame" />
 }
 
 
 @code{
     private GameEngine? GameEngine;
 
-    protected override void OnInitialized()
-    {
-        GameEngine = new GameEngine
-        (
-            new Player(Mark.Naughts), 
-            new Player(Mark.Crosses)
-        );
-    }
+    private string ModalText =>
+    GameEngine.Winner is null ? "It's a draw!" : $"{GameEngine.Winner.Mark} wins!";
+
+    protected override void OnInitialized() => StartGame();
+
+    private void StartGame() => GameEngine = new GameEngine(new Player(Mark.Naughts), new Player(Mark.Crosses));
 
     private void HandleClick(int number) => GameEngine.MakeMove(number);
 }
