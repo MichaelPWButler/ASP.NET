@@ -3,7 +3,9 @@
 <div class="square" @onclick="() => OnClick.InvokeAsync(Number)">
     @if (Mark != Mark.None)
     {
-        <span>@(Mark == Mark.Crosses ? "X" : "O")</span>
+        <div class="@(Mark == Mark.Crosses ? "cross" : "naught")">
+            <span>@(Mark == Mark.Crosses ? "X" : "O")</span>
+        </div>
     }
 </div>
 
