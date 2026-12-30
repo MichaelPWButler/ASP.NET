@@ -1,0 +1,16 @@
+﻿[
+  {
+    "name": "Lewis Hamilton",
+    "nationality": "British",
+    "teams": [ "McLaren", "Mercedes", "Ferrari" ],
+    "isPoleSitter": true,
+    "isRaceWinner": true
+  },
+  {
+    "name": "Max Verstappen",
+    "nationality": "Dutch",
+    "teams": [ "Toro Rosso", "Red Bull" ],
+    "isPoleSitter": true,
+    "isRaceWinner": true
+  }
+]
