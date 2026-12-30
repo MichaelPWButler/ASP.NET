@@ -1,10 +1,13 @@
 using F1TicTacToe.Components;
+using F1TicTacToe.Game.Driver;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddSingleton<DriverService>();
 
 var app = builder.Build();
 
