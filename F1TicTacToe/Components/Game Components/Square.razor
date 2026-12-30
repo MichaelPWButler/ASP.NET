@@ -1,0 +1,16 @@
+﻿@using TicTacToe.Game
+
+<div class="square" @onclick="() => OnClick.InvokeAsync(Number)">
+    @if (Mark != Mark.None)
+    {
+        <div class="@(Mark == Mark.Crosses ? "cross" : "naught")">
+            <span>@(Mark == Mark.Crosses ? "X" : "O")</span>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public int Number { get; set; }
+    [Parameter] public Mark Mark { get; set; }
+    [Parameter] public EventCallback<int> OnClick { get; set; }
+}

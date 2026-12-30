@@ -1,0 +1,34 @@
+﻿@page "/"
+@using F1TicTacToe.Components.Game_Components
+@using TicTacToe.Game
+
+<div class="game">
+    <div class="board">
+        @for (int row = 0; row < 3; row++)
+        {
+            @for (int col = 0; col < 3; col++)
+            {
+                <Square Number="@(1 + row * 3 + col)" Mark="GameEngine.GetMark(1 + row * 3 + col)" OnClick="HandleClick" />
+            }
+        }
+    </div>
+</div>
+
+@if (GameEngine.IsGameFinished)
+{
+    <Modal Text="@ModalText" OnClose="StartGame" />
+}
+
+
+@code{
+    private GameEngine? GameEngine;
+
+    private string ModalText =>
+    GameEngine.Winner is null ? "It's a draw!" : $"{GameEngine.Winner.Mark} wins!";
+
+    protected override void OnInitialized() => StartGame();
+
+    private void StartGame() => GameEngine = new GameEngine(new Player(Mark.Naughts), new Player(Mark.Crosses));
+
+    private void HandleClick(int number) => GameEngine.MakeMove(number);
+}
