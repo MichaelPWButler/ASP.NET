@@ -1,6 +1,23 @@
-﻿.circle {
+﻿.add-category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     width: 100px;
     height: 100px;
+    background-color: green;
+    border: 1px solid black;
+}
+
+.add-category-square {
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-category-circle {
+    width: 75px;
+    height: 75px;
     background-color: red;
     border-radius: 50%;
 }
