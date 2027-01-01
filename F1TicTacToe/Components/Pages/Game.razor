@@ -4,11 +4,23 @@
 
 <div class="game default-f1-theme">
     <div class="board">
+        <div class="cell"></div> @* empty top-left corner *@
+
+        @for (int col = 0; col < 3; col++)
+        {
+            <div class="cell"><AddCategory /></div>
+        }
+
         @for (int row = 0; row < 3; row++)
         {
+            <div class="cell"><AddCategory /></div>
+
             @for (int col = 0; col < 3; col++)
             {
-                <Square Number="@(1 + row * 3 + col)" Mark="GameEngine.GetMark(1 + row * 3 + col)" OnClick="HandleClick" />
+                int number = 1 + row * 3 + col;
+                <div class="cell">
+                    <Square Number="number" Mark="GameEngine.GetMark(number)" OnClick="HandleClick" />
+                </div>
             }
         }
     </div>

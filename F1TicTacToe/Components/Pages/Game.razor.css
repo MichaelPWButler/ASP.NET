@@ -4,9 +4,13 @@
 
 .board {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     width: 75vmin;
     margin: 0 auto;
+}
+
+.cell {
+    aspect-ratio: 1;
 }
 
 .game {
