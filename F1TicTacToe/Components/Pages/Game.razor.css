@@ -1,5 +1,5 @@
 ﻿body {
-    background: #FAF7F2;
+    background: var(--background-colour);
 }
 
 .board {

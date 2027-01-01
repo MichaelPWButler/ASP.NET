@@ -8,8 +8,8 @@
 }
 
 .modal-box {
-    background: #FAF7F2;
-    color: #2B2D42;
+    background: var(--modal-background-colour);
+    color: var(--text-colour);
     padding: 2rem;
     border-radius: 8px;
     text-align: center;
@@ -28,8 +28,8 @@
     }
 
     .modal-box button {
-        background: #17808A;
-        color: white;
+        background: var(--modal-button-colour);
+        color: var(--text-colour);
         border: none;
         border-radius: 8px;
         padding: 0.6rem 1.2rem;

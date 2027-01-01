@@ -21,9 +21,9 @@
 }
 
 .cross {
-    color: #E4572E;
+    color: var(--crosses-colour);
 }
 
 .naught {
-    color: #17808A;
+    color: var(--naughts-colour);
 }
