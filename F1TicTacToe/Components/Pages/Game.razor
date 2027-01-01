@@ -8,12 +8,12 @@
 
         @for (int col = 0; col < 3; col++)
         {
-            <div class="cell"><AddCategory /></div>
+            <div class="cell"><AddCategory OnClick="OpenAddCategory" /></div>
         }
 
         @for (int row = 0; row < 3; row++)
         {
-            <div class="cell"><AddCategory /></div>
+            <div class="cell"><AddCategory OnClick="OpenAddCategory" /></div>
 
             @for (int col = 0; col < 3; col++)
             {
@@ -31,8 +31,14 @@
     <EndGameModal Text="@ModalText" OnClose="StartGame" />
 }
 
+@if (IsAddCategoryModalOpen)
+{
+    <AddCategoryModal OnClose="CloseAddCategoryModal" />
+}
+
 
 @code{
+    private bool IsAddCategoryModalOpen;
     private GameEngine? GameEngine;
 
     private string ModalText =>
@@ -43,4 +49,7 @@
     private void StartGame() => GameEngine = new GameEngine(new Player(Mark.Naughts), new Player(Mark.Crosses));
 
     private void HandleClick(int number) => GameEngine.MakeMove(number);
+
+    private void OpenAddCategory() => IsAddCategoryModalOpen = true;
+    private void CloseAddCategoryModal() => IsAddCategoryModalOpen = false;
 }

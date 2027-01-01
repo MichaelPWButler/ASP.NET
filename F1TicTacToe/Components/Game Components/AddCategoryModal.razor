@@ -1,0 +1,9 @@
+﻿<div class="modal-overlay default-f1-theme">
+    <div class="modal-box">
+        <h1 @onclick="OnClose">Test</h1>
+    </div>
+</div>
+
+@code {
+    [Parameter] public EventCallback OnClose { get; set; }
+}

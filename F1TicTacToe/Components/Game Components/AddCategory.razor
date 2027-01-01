@@ -1,8 +1,8 @@
 ﻿<div class="add-category">
     <div class="add-category-text">Add</div>
-    <div class="add-category-circle">+</div>
+    <div class="add-category-circle" @onclick="OnClick">+</div>
 </div>
 
 @code {
-
+    [Parameter] public EventCallback OnClick { get; set; }
 }
