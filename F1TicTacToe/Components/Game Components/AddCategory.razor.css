@@ -2,20 +2,22 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 100px;
-    height: 100px;
+    justify-content: center;
     background-color: var(--secondary-background-colour);
+    aspect-ratio: 1;
+    box-sizing: border-box;
 }
 
-.add-category-square {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.add-category-text {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--text-colour);
+    padding-bottom: 5px;
 }
 
 .add-category-circle {
-    width: 75px;
-    height: 75px;
+    width: 100px;
+    height: 100px;
     background-color: var(--background-colour);
     border-radius: 50%;
     display: flex;
