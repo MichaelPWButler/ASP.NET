@@ -8,7 +8,7 @@
 }
 
 .modal-box {
-    background: var(--modal-background-colour);
+    background: var(--secondary-background-colour);
     color: var(--text-colour);
     padding: 2rem;
     border-radius: 8px;
@@ -28,7 +28,7 @@
     }
 
     .modal-box button {
-        background: var(--modal-button-colour);
+        background: var(--button-colour);
         color: var(--text-colour);
         border: none;
         border-radius: 8px;
